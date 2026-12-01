@@ -19,7 +19,7 @@ button{cursor:pointer}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:300}
 .skip:focus{left:8px}
 
-.page{position:relative;overflow:hidden}
+.page{position:relative;overflow:hidden;overflow:clip}   /* clip (not hidden) so the sticky nav still works */
 /* soft grain over everything */
 body::after{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.12;mix-blend-mode:multiply;
@@ -34,6 +34,8 @@ body::after{
 .gl3{left:81%;top:29%;width:36%;height:22%;background:radial-gradient(closest-side,rgba(187,230,208,.5),transparent)}
 .gl4{left:-42%;top:21%;width:53%;height:17%;background:radial-gradient(closest-side,rgba(198,171,230,.45),transparent)}
 .page>*:not(.glows){position:relative;z-index:1}
+/* the nav must stay above the hero (which overlaps it) and stick while scrolling — the rule above would otherwise override it */
+.page>.nav{position:sticky;top:14px;z-index:60}
 
 /* buttons */
 .btn{
