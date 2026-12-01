@@ -63,7 +63,7 @@
   const stack = $('#stack');
   stack.innerHTML = Object.keys(themes).map((tk) => `
     <section class="theme" data-theme="${tk}" aria-labelledby="th-${tk}">
-      <h3 class="theme-label" id="th-${tk}">${esc(themes[tk].label)}<span class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h3>
+      <h3 class="theme-label" id="th-${tk}">${esc(themes[tk].label)}</h3>
       ${situations.map((s, si) => [s, si]).filter(([s]) => s.theme === tk).map(([s, si]) => stageHTML(s, si)).join('')}
     </section>`).join('');
 
@@ -407,10 +407,7 @@
 
   // theme banner → then the cards glide in from the sides and the bubbles gather around them
   once($$('.theme-label'), (label) => {
-    const th = label.closest('.theme');
-    A.timeline({ easing: 'easeOutExpo' })
-      .add({ targets: label, opacity: [0, 1], translateX: [-70, 0], duration: 1000 })
-      .add({ targets: $$('.swatches i', th), scale: [0, 1], delay: A.stagger(80), duration: 700, easing: 'easeOutBack' }, '-=700');
+    A({ targets: label, opacity: [0, 1], translateX: [-70, 0], duration: 1000, easing: 'easeOutExpo' });
   }, 0.6);
 
   once($$('.stage'), (st) => {

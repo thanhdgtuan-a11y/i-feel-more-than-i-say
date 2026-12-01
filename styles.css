@@ -122,11 +122,6 @@ body::after{
 .sec-sit{padding-bottom:clamp(40px,6vw,80px)}
 .stack{max-width:1120px;margin:0 auto;display:grid;gap:clamp(8px,2vw,24px)}
 .theme-label{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:clamp(20px,4vw,40px) 0 0;font-size:clamp(1.05rem,2.6vw,2rem);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-variation-settings:"wdth" 100}
-.swatches{display:inline-flex}
-.swatches i{width:.9em;height:.9em;border-radius:50%;margin-left:-.28em;border:2px solid var(--bg)}
-.swatches i:first-child{margin-left:0}
-.theme[data-theme="relationship"] .swatches i:nth-child(1){background:#79C8D5}.theme[data-theme="relationship"] .swatches i:nth-child(2){background:#ABB7EC}.theme[data-theme="relationship"] .swatches i:nth-child(3){background:#F0BDD1}.theme[data-theme="relationship"] .swatches i:nth-child(4){background:#FFF0DB}
-.theme[data-theme="self"] .swatches i:nth-child(1){background:#6386C6}.theme[data-theme="self"] .swatches i:nth-child(2){background:#9887C9}.theme[data-theme="self"] .swatches i:nth-child(3){background:#DEA2BB}.theme[data-theme="self"] .swatches i:nth-child(4){background:#F6D9A7}
 
 /* a stage = 1120×516 design canvas; --u = 1 design px */
 .stage{position:relative;width:100%;aspect-ratio:1120/516;container-type:inline-size;margin:0}
