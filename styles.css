@@ -87,6 +87,7 @@ body::after{
   font-family:var(--serif);font-style:italic;font-weight:400;text-transform:lowercase;letter-spacing:0;font-variation-settings:normal;font-stretch:100%;
   font-size:calc(var(--fs)*1.25);line-height:.5;height:calc(var(--fs)*.4);margin-left:calc(var(--fs)*1.95);
   color:#E0788A;mix-blend-mode:multiply;rotate:-3deg;transform-origin:left center;position:relative;z-index:2;
+  top:calc(var(--fs)*-.2);   /* nudge "more" up so it overlaps "I SAY." less */
 }
 .lede{max-width:34ch;margin:clamp(24px,4vw,56px) 0 28px;font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.4}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
