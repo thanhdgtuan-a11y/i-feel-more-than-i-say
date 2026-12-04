@@ -311,7 +311,7 @@
   if (fb && fbForm && fbForm.action) {
     fb.hidden = false;
     const toggle = $('#fb-toggle'), panel = $('#fb-panel'), text = $('#fb-text'), count = $('#fb-count'), send = $('#fb-send');
-    const faces = $$('.fb-face', fb), label = $('.fb-toggle-label', fb);
+    const faces = $$('.fb-face', fb), label = $('.fb-toggle-label', fb), nameEl = $('#fb-name');
     const finePointer = matchMedia('(pointer: fine)').matches;
     let mood = 0, isOpen = false, sending = false;
 
@@ -325,7 +325,7 @@
       if (v) { panel.classList.remove('is-sent'); if (finePointer) setTimeout(() => faces[3].focus({ preventScroll: true }), 60); }
       else if (returnFocus) toggle.focus({ preventScroll: true });
     };
-    const resetForm = () => { setMood(0); text.value = ''; count.textContent = `0 / ${text.maxLength}`; };
+    const resetForm = () => { setMood(0); text.value = ''; nameEl.value = ''; count.textContent = `0 / ${text.maxLength}`; };
 
     setTimeout(() => fb.classList.add('is-ready'), 1200);          // fade the button in after the page settles
     toggle.addEventListener('click', () => setOpen(!isOpen, true));
@@ -344,7 +344,8 @@
       sending = true; send.disabled = true; send.textContent = 'Sending…';
       const body = new URLSearchParams();
       body.set(fbForm.fields.text, msg || '(no message)');
-      if (fbForm.fields.situation) body.set(fbForm.fields.situation, `FEEDBACK · mood ${mood ? mood + '/5' : '—'}`);
+      const who = nameEl.value.trim().replace(/\s+/g, ' ');
+      if (fbForm.fields.situation) body.set(fbForm.fields.situation, `FEEDBACK · mood ${mood ? mood + '/5' : '—'}${who ? ' · name: ' + who : ''}`);
       fetch(fbForm.action, { method: 'POST', mode: 'no-cors', body })
         .then(() => { panel.classList.add('is-sent'); resetForm(); $('#fb-close').focus({ preventScroll: true }); })
         .catch(() => toast('Could not send — check your connection and try again.'))
